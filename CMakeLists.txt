@@ -57,7 +57,7 @@ add_custom_command(TARGET ${PROJECT_NAME}.elf POST_BUILD
     COMMAND ${CMAKE_SIZE} --format=berkeley $<TARGET_FILE:${PROJECT_NAME}.elf>
 )
 
-set(CLANGD_ADD_FLAGS
+string(CONCAT CLANGD_ADD_FLAGS
     "    - --target=arm-none-eabi\n"
     "    - -mcpu=cortex-m4\n"
     "    - -mthumb\n"
@@ -66,7 +66,9 @@ set(CLANGD_ADD_FLAGS
 )
 foreach(inc_dir IN LISTS CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES)
     cmake_path(NORMAL_PATH inc_dir)
-    string(APPEND CLANGD_ADD_FLAGS "    - -isystem${inc_dir}\n")
+    if(NOT inc_dir MATCHES "/lib/gcc/")
+        string(APPEND CLANGD_ADD_FLAGS "    - -isystem${inc_dir}\n")
+    endif()
 endforeach()
 
 file(WRITE "${CMAKE_SOURCE_DIR}/.clangd"
