@@ -57,7 +57,13 @@ add_custom_command(TARGET ${PROJECT_NAME}.elf POST_BUILD
     COMMAND ${CMAKE_SIZE} --format=berkeley $<TARGET_FILE:${PROJECT_NAME}.elf>
 )
 
-set(CLANGD_ADD_FLAGS "    - --target=arm-none-eabi\n")
+set(CLANGD_ADD_FLAGS
+    "    - --target=arm-none-eabi\n"
+    "    - -mcpu=cortex-m4\n"
+    "    - -mthumb\n"
+    "    - -mfpu=fpv4-sp-d16\n"
+    "    - -mfloat-abi=hard\n"
+)
 foreach(inc_dir IN LISTS CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES)
     cmake_path(NORMAL_PATH inc_dir)
     string(APPEND CLANGD_ADD_FLAGS "    - -isystem${inc_dir}\n")
