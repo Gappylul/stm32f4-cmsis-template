@@ -7,7 +7,7 @@ OPENOCD        := openocd
 OPENOCD_FLAGS  := -f interface/stlink.cfg -f target/stm32f4x.cfg \
                   -c "reset_config srst_only srst_nogate connect_assert_srst"
 
-CMSIS_HEADER   := third_party/CMSIS_5/CMSIS/Core/Include/core_cm4.h
+CMSIS_HEADER := third_party/CMSIS_6/CMSIS/Core/Include/core_cm4.h
 
 .PHONY: all deps build flash debug-server size clean
 

@@ -38,7 +38,7 @@ target_compile_definitions(${PROJECT_NAME}.elf PRIVATE
 
 target_include_directories(${PROJECT_NAME}.elf PRIVATE
     ${CMAKE_SOURCE_DIR}/include
-    ${CMAKE_SOURCE_DIR}/third_party/CMSIS_5/CMSIS/Core/Include
+    ${CMAKE_SOURCE_DIR}/third_party/CMSIS_6/CMSIS/Core/Include
     ${CMAKE_SOURCE_DIR}/third_party/cmsis_device_f4/Include
 )
 
